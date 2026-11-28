@@ -1,8 +1,10 @@
-# Codex 壁纸
+# CodexWallpaper
 
 一个非官方的 Windows 工具，把本地图片、视频和 Wallpaper Engine 工坊壁纸显示在 Codex 窗口下方。
 
-<img src="docs/settings.png" alt="Codex 壁纸设置窗口" width="596">
+<img src="docs/effect.jpg" alt="壁纸显示在 Codex 窗口背后的实际效果" width="860">
+
+<img src="docs/settings.png" alt="CodexWallpaper 设置窗口" width="596">
 
 ## 系统要求
 
