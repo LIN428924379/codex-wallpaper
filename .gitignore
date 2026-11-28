@@ -1,0 +1,6 @@
+/CodexWallpaper*.exe
+/snapshots/
+/archive/
+__pycache__/
+*.pyc
+*.zip

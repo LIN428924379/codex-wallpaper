@@ -1,0 +1,132 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+      Background="{DynamicResource Backdrop}" UseLayoutRounding="True">
+    <Grid.RowDefinitions>
+        <RowDefinition Height="52"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <!-- Neon glow bleeding in from the top-left corner, matching the icon's light source. -->
+    <Ellipse Grid.RowSpan="3" Width="620" Height="620" HorizontalAlignment="Left" VerticalAlignment="Top"
+             Margin="-240,-320,0,0" IsHitTestVisible="False">
+        <Ellipse.Fill>
+            <RadialGradientBrush>
+                <GradientStop Color="#705B4BFF" Offset="0"/>
+                <GradientStop Color="#1A8B5CF6" Offset="0.55"/>
+                <GradientStop Color="#005B4BFF" Offset="1"/>
+            </RadialGradientBrush>
+        </Ellipse.Fill>
+    </Ellipse>
+
+    <Border BorderBrush="{DynamicResource Edge}" BorderThickness="0,0,0,1" Background="#66100E22"/>
+    <DockPanel Margin="22,0,12,0" LastChildFill="False" VerticalAlignment="Center">
+        <Image x:Name="BrandIcon" Width="28" Height="28" VerticalAlignment="Center"
+               RenderOptions.BitmapScalingMode="HighQuality"/>
+        <TextBlock Text="CodexWallpaper" FontWeight="SemiBold" FontSize="14.5" VerticalAlignment="Center" Margin="10,0,0,0"/>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+            <Button x:Name="Minimize" Style="{DynamicResource ChromeButton}" AutomationProperties.Name="最小化" ToolTip="最小化"
+                    shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                <Path Data="M 1,5 L 11,5" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.4"/>
+            </Button>
+            <Button x:Name="CloseSettings" Style="{DynamicResource ChromeButton}" AutomationProperties.Name="关闭设置" ToolTip="关闭设置，继续在托盘运行"
+                    shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                <Path Data="M 1,1 L 10,10 M 10,1 L 1,10" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.4"/>
+            </Button>
+        </StackPanel>
+    </DockPanel>
+
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+        <StackPanel Margin="22,20,22,18">
+            <Border Style="{DynamicResource Panel}" Padding="20,18,20,20">
+                <StackPanel>
+                    <TextBlock Text="当前壁纸" FontWeight="SemiBold" FontSize="11.5" Foreground="{DynamicResource Muted}"/>
+                    <TextBlock x:Name="SelectedName" Text="尚未选择壁纸" Margin="0,5,0,3" FontSize="21"
+                               FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock x:Name="SelectedKind" Text="打开本地媒体或从工坊导入" Foreground="{DynamicResource Muted}" TextTrimming="CharacterEllipsis" FontSize="11.5"/>
+                    <Grid Margin="0,16,0,0">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="10"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <Button x:Name="LocalSource" Style="{DynamicResource ActionButton}" AutomationProperties.Name="打开本地文件">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Width="15" Height="14" Margin="0,0,8,0" Stroke="{DynamicResource Accent}" StrokeThickness="1.4" Data="M 1,4 L 5.5,4 L 7,6 L 14,6 L 14,12.5 L 1,12.5 Z"/>
+                                <TextBlock Text="打开本地文件"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="WorkshopSource" Grid.Column="2" Style="{DynamicResource ActionButton}" AutomationProperties.Name="导入 Wallpaper Engine 工坊壁纸">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Width="15" Height="14" Margin="0,0,8,0" Stroke="{DynamicResource Accent}" StrokeThickness="1.4" Data="M 1,3 L 14,3 L 14,12 L 1,12 Z M 2,11 L 6,7 L 9,10 L 12,7 L 13,8 M 5,5 L 7,5"/>
+                                <TextBlock Text="Wallpaper Engine 工坊"/>
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{DynamicResource Panel}" Padding="20,18,20,18" Margin="0,14,0,0">
+                <StackPanel>
+                    <TextBlock Text="画面调节" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource Muted}" Margin="0,0,0,12"/>
+                    <DockPanel LastChildFill="False">
+                        <TextBlock VerticalAlignment="Center" Text="壁纸显示强度" FontSize="13"/>
+                        <Border DockPanel.Dock="Right" Style="{DynamicResource Meter}"><TextBlock x:Name="IntensityValue" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" FontSize="12" TextAlignment="Center"/></Border>
+                    </DockPanel>
+                    <Slider x:Name="Intensity" Style="{DynamicResource TuningSlider}" AutomationProperties.Name="壁纸显示强度"/>
+                    <DockPanel LastChildFill="False" Margin="0,8,0,0">
+                        <TextBlock VerticalAlignment="Center" Text="壁纸提亮" FontSize="13"/>
+                        <Border DockPanel.Dock="Right" Style="{DynamicResource Meter}"><TextBlock x:Name="BrightnessValue" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" FontSize="12" TextAlignment="Center"/></Border>
+                    </DockPanel>
+                    <Slider x:Name="Brightness" Style="{DynamicResource TuningSlider}" AutomationProperties.Name="壁纸提亮"/>
+                    <DockPanel LastChildFill="False" Margin="0,8,0,0">
+                        <TextBlock VerticalAlignment="Center" Text="壁纸压暗" FontSize="13"/>
+                        <Border DockPanel.Dock="Right" Style="{DynamicResource Meter}"><TextBlock x:Name="ShadeValue" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" FontSize="12" TextAlignment="Center"/></Border>
+                    </DockPanel>
+                    <Slider x:Name="Shade" Style="{DynamicResource TuningSlider}" AutomationProperties.Name="壁纸压暗"/>
+                    <DockPanel LastChildFill="False" Margin="0,8,0,0">
+                        <TextBlock VerticalAlignment="Center" Text="壁纸音量" FontSize="13"/>
+                        <Border DockPanel.Dock="Right" Style="{DynamicResource Meter}"><TextBlock x:Name="VolumeValue" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" FontSize="12" TextAlignment="Center"/></Border>
+                    </DockPanel>
+                    <Slider x:Name="Volume" Style="{DynamicResource TuningSlider}" Minimum="0" Maximum="100" AutomationProperties.Name="壁纸音量"/>
+                    <Border BorderBrush="{DynamicResource Edge}" BorderThickness="0,1,0,0" Padding="0,12,0,0" Margin="0,4,0,0">
+                        <StackPanel>
+                            <DockPanel LastChildFill="False">
+                                <TextBlock x:Name="FitLabel" Text="视频和图片适配" Foreground="{DynamicResource Muted}" FontSize="13" VerticalAlignment="Center"/>
+                                <ComboBox x:Name="Fit" Style="{DynamicResource FitSelector}" DockPanel.Dock="Right" AutomationProperties.Name="视频和图片的适配方式">
+                                    <ComboBoxItem>等比铺满</ComboBoxItem><ComboBoxItem>完整显示</ComboBoxItem>
+                                </ComboBox>
+                            </DockPanel>
+                            <TextBlock x:Name="DarkPreferenceStatus" Foreground="{DynamicResource Muted}" TextWrapping="Wrap"
+                                       FontSize="12" Margin="0,8,0,0" Visibility="Collapsed"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <Border x:Name="OptionsPanel" Style="{DynamicResource Panel}" Padding="20,16,20,16" Margin="0,14,0,0" Visibility="Collapsed">
+                <StackPanel>
+                    <DockPanel x:Name="OptionsHeader" LastChildFill="False" Margin="0,0,0,2" Background="Transparent" Cursor="Hand">
+                        <TextBlock x:Name="OptionsTitle" Text="壁纸选项" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource Muted}" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="OptionsHint" DockPanel.Dock="Right" Text="展开" FontSize="12" Foreground="{DynamicResource Accent}" VerticalAlignment="Center"/>
+                    </DockPanel>
+                    <ScrollViewer x:Name="OptionsScroll" MaxHeight="240" Margin="0,10,0,0" VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled" Focusable="False" Visibility="Collapsed">
+                        <StackPanel x:Name="OptionsHost" Margin="0,0,8,0"/>
+                    </ScrollViewer>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+
+    <Border Grid.Row="2" BorderBrush="{DynamicResource Edge}" BorderThickness="0,1,0,0" Background="#8C0D0B1C" Padding="22,14">
+        <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
+                <Ellipse x:Name="StatusIndicator" Width="7" Height="7" Fill="#6B6590" VerticalAlignment="Top" Margin="0,5,9,0"/>
+                <TextBlock x:Name="Status" Foreground="{DynamicResource Muted}" FontSize="12" TextWrapping="Wrap"
+                           Text="选好壁纸后点击应用。" MaxWidth="252"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button x:Name="Pause" Style="{DynamicResource ActionButton}" Content="暂停" Margin="0,0,9,0" MinWidth="72" IsEnabled="False"/>
+                <Button x:Name="Stop" Style="{DynamicResource ActionButton}" Content="停止并恢复" Margin="0,0,9,0" MinWidth="96"/>
+                <Button x:Name="Apply" Style="{DynamicResource PrimaryButton}" Content="应用壁纸" MinWidth="96"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Grid>
