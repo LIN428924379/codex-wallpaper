@@ -4,8 +4,6 @@
 
 <img src="docs/effect.jpg" alt="壁纸显示在 Codex 窗口背后的实际效果" width="860">
 
-<img src="docs/settings.png" alt="CodexWallpaper 设置窗口" width="596">
-
 ## 系统要求
 
 - 64 位 Windows 10 / 11（使用系统自带的 .NET Framework 和 WPF，**无需安装任何运行库**）
